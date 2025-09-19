@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manto Club - Camisas de Time Premium</title>
+    <meta name="description" content="As melhores camisas de time com qualidade premium. Encontre sua camisa favorita na Manto Club - entrega rápida e garantida.">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Manto Club - Camisas de Time Premium">
+    <meta property="og:description" content="As melhores camisas de time com qualidade premium. Encontre sua camisa favorita na Manto Club - entrega rápida e garantida.">
+    <meta property="og:type" content="website">
+    
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">
+                    <a href="#home">Manto Club</a>
+                </h1>
+                
+                <nav class="nav">
+                    <a href="#home" class="nav-link active">Início</a>
+                    <a href="#contact" class="nav-link">Contato</a>
+                </nav>
+
+                <button class="cart-btn" onclick="openCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    Carrinho
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="page active">
+            <!-- Hero Section -->
+            <div class="hero">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Manto Club</h1>
+                        <p class="hero-subtitle">
+                            As melhores camisas de time com qualidade premium e design exclusivo
+                        </p>
+                        <div class="hero-line"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Section -->
+            <section class="products-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Nossa Coleção</h2>
+                        <p>Descubra nossa seleção exclusiva de camisas dos melhores times. Qualidade garantida e entrega rápida para todo o Brasil.</p>
+                    </div>
+                    
+                    <div class="products-grid" id="productsGrid">
+                        <!-- Products will be loaded here by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="features">
+                <div class="container">
+                    <div class="features-grid">
+                        <div class="feature">
+                            <div class="feature-icon">🚚</div>
+                            <h3>Entrega Rápida</h3>
+                            <p>Receba seus produtos em todo o território nacional</p>
+                        </div>
+                        
+                        <div class="feature">
+                            <div class="feature-icon">✨</div>
+                            <h3>Qualidade Premium</h3>
+                            <p>Materiais de alta qualidade e acabamento impecável em todos os produtos</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="page">
+            <div class="container">
+                <div class="contact-content">
+                    <div class="contact-header">
+                        <h1>Entre em Contato</h1>
+                        <p>Estamos aqui para ajudar você. Entre em contato conosco!</p>
+                    </div>
+
+                    <div class="contact-grid">
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h3>Email</h3>
+                                    <p>contato@mantoclub.com</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h3>Telefone</h3>
+                                    <p>(11) 99999-9999</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h3>Endereço</h3>
+                                    <p>São Paulo, SP<br>Brasil</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form class="contact-form" onsubmit="handleContactSubmit(event)">
+                            <div class="form-group">
+                                <label for="name">Nome *</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="subject">Assunto *</label>
+                                <input type="text" id="subject" name="subject" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message">Mensagem *</label>
+                                <textarea id="message" name="message" rows="5" required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-paper-plane"></i>
+                                Enviar Mensagem
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Modal -->
+    <div class="modal-overlay" id="cartModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Seu Carrinho</h2>
+                <button class="modal-close" onclick="closeCart()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div id="cartItems" class="cart-items">
+                    <!-- Cart items will be loaded here -->
+                </div>
+                
+                <div class="cart-empty" id="cartEmpty">
+                    <p>Seu carrinho está vazio</p>
+                    <button class="btn btn-primary" onclick="closeCart()">Continuar Comprando</button>
+                </div>
+            </div>
+            
+            <div class="modal-footer" id="cartFooter">
+                <div class="cart-total">
+                    <span>Total: <span id="cartTotal">R$ 0,00</span></span>
+                </div>
+                <button class="btn btn-primary btn-full">Finalizar Compra</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <span id="toastMessage"></span>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -4,7 +4,7 @@ const products = [
         id: "1",
         name: "Camisa Ceará",
         team: "Ceará Sport Club",
-        price: 189.99,
+        price: 255.99,
         image: "src/assets/jersey-1.png",
         sizes: ["P", "M", "G", "GG"],
         colors: ["Clássica"]
